@@ -11,39 +11,52 @@ export const createPrintWindow = (
     return null;
   }
 
-  // Copier les styles de la page principale
-  const pageStyles = Array.from(document.querySelectorAll('style, link[rel="stylesheet"]'))
-    .map(style => style.outerHTML)
-    .join('');
+  const doc = printWindow.document;
+  doc.documentElement.lang = 'fr';
+  doc.head.replaceChildren();
+  doc.body.replaceChildren();
 
-  const htmlContent = `
-    <!DOCTYPE html>
-    <html lang="fr">
-      <head>
-        <meta charset="UTF-8">
-        <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>${title}</title>
-        ${pageStyles}
-        <style>${styles}</style>
-      </head>
-      <body${isUnicodeOptimized ? ' class="unicode-text"' : ''}>
-        ${element.outerHTML}
-      </body>
-    </html>
-  `;
+  const charsetMeta = doc.createElement('meta');
+  charsetMeta.setAttribute('charset', 'UTF-8');
+  doc.head.appendChild(charsetMeta);
 
-  // Écrire le contenu avec encodage UTF-8
-  printWindow.document.open('text/html', 'replace');
-  printWindow.document.write(htmlContent);
-  printWindow.document.close();
+  const viewportMeta = doc.createElement('meta');
+  viewportMeta.name = 'viewport';
+  viewportMeta.content = 'width=device-width, initial-scale=1.0';
+  doc.head.appendChild(viewportMeta);
+
+  // Utiliser l'API DOM pour le titre évite toute injection HTML/script
+  doc.title = title;
+
+  // Copier les feuilles de style de la page principale
+  document.querySelectorAll('style, link[rel="stylesheet"]').forEach((styleNode) => {
+    doc.head.appendChild(doc.importNode(styleNode, true));
+  });
+
+  const customStyle = doc.createElement('style');
+  customStyle.textContent = styles;
+  doc.head.appendChild(customStyle);
+
+  if (isUnicodeOptimized) {
+    doc.body.classList.add('unicode-text');
+  }
+
+  const clonedElement = doc.importNode(element, true);
+  clonedElement.querySelectorAll('script').forEach((script) => script.remove());
+  doc.body.appendChild(clonedElement);
 
   return printWindow;
 };
 
 export const executePrint = (printWindow: Window) => {
-  printWindow.onload = () => {
+  const triggerPrint = () => {
     printWindow.print();
     printWindow.close();
   };
+
+  if (printWindow.document.readyState === 'complete') {
+    setTimeout(triggerPrint, 100);
+  } else {
+    printWindow.addEventListener('load', triggerPrint, { once: true });
+  }
 };
