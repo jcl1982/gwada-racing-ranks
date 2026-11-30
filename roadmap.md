@@ -4,5 +4,5 @@
 
 - [x] Repenser le calendrier mensuel avec un design automobile plus audacieux
 
-- [ ] Corriger le classement Karting pour DELDEBAT Julien (catégorie manquante sur la 2e course)
-- [ ] Vérifier et recalculer les points de la catégorie Senior Master Gentleman en Karting
+- [x] Corriger le classement Karting pour DELDEBAT Julien (catégorie manquante sur la 2e course)
+- [x] Vérifier et recalculer les points de la catégorie Senior Master Gentleman en Karting
