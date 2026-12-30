@@ -285,11 +285,12 @@ const RallyeMontagneTabs = ({
 
         {/* Classement Général */}
         <TabsContent value="general" className="space-y-6">
-          <GeneralStandingsHeader championshipTitle={championshipTitle} championshipYear={championshipYear} subtitle={titles.general_subtitle || undefined} />
+          <GeneralStandingsHeader championshipTitle={championshipTitle} championshipYear={championshipYear} subtitle={titles.general_subtitle || (titles.general?.trim() ? `${titles.general.trim()} ${championshipYear}` : undefined)} />
           <GeneralStandingsTable
             standings={generalStandings}
             championshipTitle={championshipTitle}
             championshipYear={championshipYear}
+            title={titles.general}
             onPrintPdf={handleGeneralPrintPdf}
             onPrintImage={handleGeneralPrintImage}
             onPrintWeb={handleGeneralPrintWeb}

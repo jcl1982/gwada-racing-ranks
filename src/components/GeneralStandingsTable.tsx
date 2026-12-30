@@ -8,6 +8,7 @@ interface GeneralStandingsTableProps {
   standings: ChampionshipStanding[];
   championshipTitle: string;
   championshipYear: string;
+  title?: string;
   onPrintPdf: () => void;
   onPrintImage: () => void;
   onPrintWeb: () => void;
@@ -18,6 +19,7 @@ const GeneralStandingsTable = ({
   standings,
   championshipTitle,
   championshipYear,
+  title,
   onPrintPdf,
   onPrintImage,
   onPrintWeb,
@@ -46,7 +48,7 @@ const GeneralStandingsTable = ({
         <div className="flex items-center justify-center px-12 sm:px-20">
           <div className="flex items-center gap-2 sm:gap-3">
             <Trophy className="w-5 h-5 sm:w-8 sm:h-8 shrink-0" />
-            <h2 className="font-display text-base sm:text-3xl text-center leading-tight tracking-tight">Classement Général - Pilote</h2>
+            <h2 className="font-display text-base sm:text-3xl text-center leading-tight tracking-tight">{title?.trim() || 'Classement Général - Pilote'}</h2>
           </div>
         </div>
 
