@@ -24,6 +24,7 @@ export type Database = {
           updated_at: string
           year: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -55,6 +56,7 @@ export type Database = {
           updated_at: string
           victories: number | null
         }
+        ComputedFields: never
         Insert: {
           championship_id: string
           created_at?: string
@@ -90,6 +92,7 @@ export type Database = {
           team: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           car_model?: string | null
           championship_id: string
@@ -142,6 +145,7 @@ export type Database = {
           standing_type: string | null
           total_points: number
         }
+        ComputedFields: never
         Insert: {
           championship_id: string
           created_at?: string
@@ -208,6 +212,7 @@ export type Database = {
           time: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bonus?: number | null
           car_model?: string | null
@@ -271,6 +276,7 @@ export type Database = {
           standing_type: string | null
           time: string | null
         }
+        ComputedFields: never
         Insert: {
           bonus?: number | null
           car_model?: string | null
@@ -320,6 +326,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           championship_id: string
           created_at?: string
@@ -358,36 +365,37 @@ export type Database = {
         Row: {
           archived_at: string
           championship_id: string | null
-          config_data: Json
+          config_data: NonNullable<Json>
           created_at: string
-          drivers_data: Json
+          drivers_data: NonNullable<Json>
           id: string
-          races_data: Json
-          standings_data: Json
+          races_data: NonNullable<Json>
+          standings_data: NonNullable<Json>
           title: string
           year: string
         }
+        ComputedFields: never
         Insert: {
           archived_at?: string
           championship_id?: string | null
-          config_data?: Json
+          config_data?: NonNullable<Json>
           created_at?: string
-          drivers_data?: Json
+          drivers_data?: NonNullable<Json>
           id?: string
-          races_data?: Json
-          standings_data?: Json
+          races_data?: NonNullable<Json>
+          standings_data?: NonNullable<Json>
           title: string
           year: string
         }
         Update: {
           archived_at?: string
           championship_id?: string | null
-          config_data?: Json
+          config_data?: NonNullable<Json>
           created_at?: string
-          drivers_data?: Json
+          drivers_data?: NonNullable<Json>
           id?: string
-          races_data?: Json
-          standings_data?: Json
+          races_data?: NonNullable<Json>
+          standings_data?: NonNullable<Json>
           title?: string
           year?: string
         }
@@ -408,6 +416,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -437,6 +446,7 @@ export type Database = {
           race_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bonus_points?: number
           championship_id: string
@@ -499,7 +509,7 @@ export type Database = {
         Returns: undefined
       }
       delete_all_drivers:
-        | { Args: never; Returns: undefined }
+        | { Args: Record<PropertyKey, never>; Returns: undefined }
         | { Args: { p_championship_id: string }; Returns: undefined }
       delete_standings_save_by_type: {
         Args: {
@@ -536,10 +546,10 @@ export type Database = {
         Returns: boolean
       }
       reset_drivers_evolution:
-        | { Args: never; Returns: undefined }
+        | { Args: Record<PropertyKey, never>; Returns: undefined }
         | { Args: { p_championship_id?: string }; Returns: undefined }
       restore_previous_standings:
-        | { Args: never; Returns: undefined }
+        | { Args: Record<PropertyKey, never>; Returns: undefined }
         | { Args: { p_championship_id?: string }; Returns: undefined }
       restore_standings_by_type: {
         Args: {
@@ -550,7 +560,7 @@ export type Database = {
         Returns: undefined
       }
       save_current_standings_as_previous:
-        | { Args: never; Returns: undefined }
+        | { Args: Record<PropertyKey, never>; Returns: undefined }
         | { Args: { p_championship_id?: string }; Returns: undefined }
       save_standings_by_type: {
         Args: {
